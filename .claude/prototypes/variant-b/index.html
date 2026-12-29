@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mithun Arun — Software engineer and AI researcher</title>
+<meta name="description" content="Mithun Arun is a computer science student at UIUC: software engineer and AI researcher with published healthcare-AI work and a shipped iOS app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4EF;
+  --card:#FFFFFF;
+  --ink:#15171C;
+  --muted:#4B505B;
+  --line:#D8D5CB;
+
+  --lav:#ECEAFB;  --lav-line:#C9C4EE;  --lav-ink:#463A9E;
+  --mint:#E0F2E8; --mint-line:#B5D9C4; --mint-ink:#1D6443;
+  --sky:#E0EEF8;  --sky-line:#B5D0E4;  --sky-ink:#1D557E;
+  --peach:#FCE9DC;--peach-line:#ECC8AE;--peach-ink:#8F4418;
+
+  --r:20px;
+  --gap:16px;
+  --pad:28px;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;z-index:50;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* ---------- nav ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(245,244,239,.94);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;color:var(--muted);text-decoration:none;transition:color .15s,background-color .15s}
+.nav-links a:hover{color:var(--ink);background:rgba(21,23,28,.06)}
+.nav-links a.nav-cta{color:#fff;background:var(--ink);margin-left:8px;padding:0 18px;font-weight:500}
+.nav-links a.nav-cta:hover{background:#2B2F38;color:#fff}
+.menu-btn{display:none;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+
+/* ---------- bento ---------- */
+main{padding:28px 0 0}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}
+.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.r2{grid-row:span 2}
+
+.card{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);transition:transform .18s ease,border-color .18s ease,opacity .2s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--ink)}
+.t-lav{background:var(--lav);border-color:var(--lav-line)}
+.t-mint{background:var(--mint);border-color:var(--mint-line)}
+.t-sky{background:var(--sky);border-color:var(--sky-line)}
+.t-peach{background:var(--peach);border-color:var(--peach-line)}
+.t-ink{background:var(--ink);border-color:var(--ink);color:#F5F4EF}
+
+.kicker{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.t-lav .kicker{color:var(--lav-ink)}.t-mint .kicker{color:var(--mint-ink)}
+.t-sky .kicker{color:var(--sky-ink)}.t-peach .kicker{color:var(--peach-ink)}
+.card h3{font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:14px}
+.card p{color:var(--muted)}
+.card h3 + p{margin-top:10px}
+.spacer{flex:1 1 auto;min-height:20px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid rgba(21,23,28,.22);color:var(--ink);background:rgba(255,255,255,.6);white-space:nowrap}
+
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(21,23,28,.35);transition:text-decoration-color .15s}
+.link:hover{text-decoration-color:var(--ink)}
+.arr{display:inline-block;transition:transform .18s ease}
+.card:hover .arr,.link:hover .arr,.btn:hover .arr{transform:translateX(3px)}
+.links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);font-weight:500;font-size:16px;text-decoration:none;transition:background-color .15s,color .15s,transform .15s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2B2F38}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.98)}
+
+/* ---------- hero ---------- */
+.hero{padding:40px 40px 0;overflow:hidden}
+.hero h1{font-size:clamp(2.15rem,4.5vw,3.85rem);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin-top:22px;max-width:15ch}
+.hero h1 span{color:var(--muted)}
+.hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.5;margin-top:22px;max-width:52ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-strip{margin:36px -40px 0;border-top:1px solid var(--line);padding:14px 40px 16px;display:flex;align-items:center;gap:18px;background:#FBFAF7}
+.hero-strip .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hero-strip svg{flex:1;min-width:0;height:36px}
+
+.stat .big{font-size:clamp(4rem,7vw,5.75rem);line-height:.9;letter-spacing:-.05em;font-weight:600;margin-top:18px;color:var(--ink)}
+.stat .big-label{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin-top:12px;color:var(--ink)}
+.stat p.small{margin-top:10px;font-size:15px}
+
+.awards{padding:0;overflow:hidden}
+.awards ul{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.awards li{padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:112px}
+.awards li:nth-child(2n){border-right:0}
+.awards li:nth-child(n+3){border-bottom:0}
+.awards .tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.awards strong{font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+
+/* ---------- lens bar ---------- */
+.lens{flex-direction:row;align-items:center;gap:20px;padding:14px 14px 14px 24px;margin-top:var(--gap)}
+.lens:hover{transform:none;border-color:var(--line)}
+.lens-label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.lens-btns{display:flex;flex-wrap:wrap;gap:6px}
+.lens-btns button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px var(--sans);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.lens-btns button:hover{border-color:var(--ink)}
+.lens-btns button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lens-hint{flex:1;min-width:0;font-size:15px;color:var(--muted);text-align:right;padding-right:10px}
+
+body[data-lens="swe"] [data-tags]:not([data-tags~="swe"]),
+body[data-lens="ai"] [data-tags]:not([data-tags~="ai"]),
+body[data-lens="quant"] [data-tags]:not([data-tags~="quant"]),
+body[data-lens="startup"] [data-tags]:not([data-tags~="startup"]){opacity:.5}
+body[data-lens="swe"] [data-tags~="swe"],
+body[data-lens="ai"] [data-tags~="ai"],
+body[data-lens="quant"] [data-tags~="quant"],
+body[data-lens="startup"] [data-tags~="startup"]{opacity:1;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+
+/* ---------- sections ---------- */
+.sec{margin-top:72px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.sec-head .idx{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:400}
+
+/* NeuroHero */
+.feature{padding:32px}
+.feature h3{font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.03em}
+.feature .sub{font-size:17px;max-width:58ch}
+.scope{margin-top:24px;background:#fff;border:1px solid var(--lav-line);border-radius:14px;overflow:hidden;position:relative}
+.scope-row{display:flex;align-items:center;gap:14px;padding:10px 16px}
+.scope-row + .scope-row{border-top:1px solid #E6E3F6}
+.scope-row .ch{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--lav-ink);width:34px;flex:none}
+.scope-row svg{flex:1;min-width:0;height:44px}
+.scope-foot{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid #E6E3F6;font-family:var(--mono);font-size:11px;color:var(--muted);background:#FAF9FE}
+.scan{position:absolute;top:0;bottom:30px;left:64px;width:1px;background:var(--lav-ink);opacity:.55;animation:scan 7s linear infinite;will-change:transform}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(var(--scan,600px))}}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;counter-reset:p}
+.pipe li{counter-increment:p;position:relative;background:rgba(255,255,255,.7);border:1px solid var(--lav-line);border-radius:12px;padding:12px 12px 13px;font-size:14px;line-height:1.3;font-weight:500}
+.pipe li::before{content:"0" counter(p);display:block;font-family:var(--mono);font-size:11px;color:var(--lav-ink);margin-bottom:6px;font-weight:400}
+.pipe li small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+.feature-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px}
+.note{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.note b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--lav-ink);white-space:nowrap}
+
+/* Worldview mock */
+.mock{margin-top:22px;background:#fff;border:1px solid var(--mint-line);border-radius:14px;padding:14px}
+.mock-post{display:flex;gap:10px}
+.mock-av{width:30px;height:30px;border-radius:50%;background:var(--mint);border:1px solid var(--mint-line);flex:none}
+.mock-lines{flex:1;display:grid;gap:7px;padding-top:4px}
+.mock-lines i{display:block;height:7px;border-radius:4px;background:#E4E8E5}
+.mock-lines i:nth-child(1){width:38%;background:#C9D2CC}.mock-lines i:nth-child(3){width:72%}
+.mock-acts{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #E9EEEA;flex-wrap:wrap}
+.mock-acts span{font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid var(--mint-line);color:var(--mint-ink);background:#F4FAF6}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:18px;font-size:15px}
+.checks li{display:flex;gap:8px;align-items:center}
+.checks li::before{content:"";width:14px;height:14px;border-radius:4px;flex:none;background:var(--mint-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+.viz{margin-top:20px;background:#fff;border:1px solid var(--sky-line);border-radius:14px;padding:12px 14px 8px}
+.viz svg{width:100%;height:56px}
+.viz .cap{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px}
+
+/* research */
+.pubs{padding:0;overflow:hidden}
+.pubs-head{padding:var(--pad) var(--pad) 18px}
+.pubs ul{flex:1;display:flex;flex-direction:column}
+.pubs li{border-top:1px solid var(--line);flex:1;display:flex}
+.pubs li a{flex:1}
+.pubs li a{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;padding:18px var(--pad);text-decoration:none;min-height:76px;transition:background-color .15s}
+.pubs li a:hover{background:#FAF9F5}
+.pubs .venue{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--lav-ink)}
+.pubs .what{font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.pubs .what small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px;letter-spacing:0}
+.pubs li a:hover .arr{transform:translateX(3px)}
+.metrics{margin-top:18px;display:grid;gap:0}
+.metrics div{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--sky-line);align-items:baseline}
+.metrics dt{font-family:var(--mono);font-size:13px;color:var(--sky-ink)}
+.metrics dd{font-size:15px;color:var(--muted)}
+
+/* leadership / toolkit */
+.mini h3{font-size:18px}
+.mini p:not(.kicker){font-size:15px}
+.viz-plain{border-color:var(--line);margin-top:18px}
+.viz-plain svg{height:44px}
+.skills{margin-top:18px;display:grid;gap:0}
+.skills div{padding:14px 0;border-top:1px solid var(--line)}
+.skills div:first-child{border-top:0;padding-top:0}
+.skills dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.values{margin-top:16px;display:grid}
+.values li{padding:13px 0;border-top:1px solid var(--line)}
+.values li:first-child{border-top:0;padding-top:0}
+.values strong{display:block;font-weight:600;letter-spacing:-.01em}
+.values span{font-size:14.5px;color:var(--muted)}
+
+/* contact */
+.contact{flex-direction:row;align-items:center;justify-content:space-between;gap:32px;padding:48px}
+.contact:hover{border-color:var(--ink)}
+.contact h2{font-size:clamp(1.8rem,3.4vw,2.75rem);line-height:1.08;letter-spacing:-.035em;font-weight:600;max-width:17ch}
+.contact p{color:#C9CCD3;margin-top:14px;max-width:46ch;font-size:17px}
+.contact .kicker{color:#C9CCD3;margin-bottom:16px}
+.contact .cta{display:flex;flex-direction:column;gap:10px;flex:none;min-width:240px}
+.btn-light{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.btn-light:hover{background:#fff;border-color:#fff}
+.btn-line{background:transparent;color:#F5F4EF;border-color:#5B606B}
+.btn-line:hover{border-color:#F5F4EF}
+
+footer{margin-top:56px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:28px;font-size:14px;color:var(--muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-right:-12px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;border-radius:999px}
+.foot a:hover{color:var(--ink);background:rgba(21,23,28,.06)}
+
+/* entrance: transform only, so content is never hidden */
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+.bento > .card{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.bento > .card:nth-child(2){animation-delay:.05s}
+.bento > .card:nth-child(3){animation-delay:.1s}
+.bento > .card:nth-child(n+4){animation-delay:.15s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .c8,.c7,.c5{grid-column:span 12}
+  .c4,.c3{grid-column:span 6}
+  .hero.r2{grid-row:auto}
+  .lens{flex-wrap:wrap}
+  .lens-hint{flex-basis:100%;text-align:left;padding:0 0 6px}
+  .contact{flex-direction:column;align-items:flex-start}
+  .contact .cta{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{flex-wrap:wrap}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 14px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:0 4px;border-radius:8px;border-top:1px solid var(--line);font-size:16px;min-height:48px}
+  .nav-links a.nav-cta{margin:10px 0 0;justify-content:center;border-radius:999px;border-top:0}
+}
+@media (max-width:720px){
+  :root{--pad:22px;--gap:12px;--r:18px}
+  .wrap{padding:0 16px}
+  main{padding-top:16px}
+  .bento > *{grid-column:1 / -1}
+  .hero{padding:26px 22px 0}
+  .hero-strip{margin:28px -22px 0;padding:12px 22px 14px}
+  .hero .cta .btn{flex:1 1 100%}
+  .lens{padding:18px}
+  .lens-btns{width:100%}
+  .lens-btns button{flex:1 1 auto}
+  .sec{margin-top:56px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .feature{padding:22px}
+  .pipe{grid-template-columns:1fr}
+  .pipe li{display:grid;grid-template-columns:28px 1fr;align-items:baseline;padding:11px 14px}
+  .pipe li::before{margin:0;grid-row:span 2}
+  .scan{display:none}
+  .pubs li a{grid-template-columns:1fr auto;gap:4px 14px}
+  .pubs .venue{grid-column:1 / -1}
+  .metrics div{grid-template-columns:1fr;gap:2px}
+  .contact{padding:32px 22px}
+  .contact .cta{width:100%;min-width:0;flex-direction:column}
+  .foot{flex-direction:column;align-items:flex-start}
+  .foot nav{margin-left:-12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .scan{display:none}
+}
+</style>
+</head>
+<body data-lens="all">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Mithun Arun, home"><span class="brand-mark" aria-hidden="true">MA</span>Mithun Arun</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="/portfolio">Portfolio</a>
+      <a href="/accomplishments">Accomplishments</a>
+      <a href="/values">About</a>
+      <a href="/ask">Ask AI</a>
+      <a href="https://github.com/MithunA12" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <!-- ============ intro ============ -->
+  <section class="bento" aria-label="Introduction">
+    <div class="card hero c8 r2">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Computer Science · UIUC · Class of 2028</p>
+      <h1>Mithun Arun <span>turns research into software people can use.</span></h1>
+      <p class="lede">Software engineer and AI researcher with published healthcare-AI work, a shipped iOS app, and a habit of turning research into tools people can use.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="/portfolio">See the work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact">Get in touch</a>
+      </div>
+      <div class="spacer"></div>
+      <div class="hero-strip" aria-hidden="true">
+        <span class="lbl">EEG · illustrative</span>
+        <svg viewBox="0 0 600 36" preserveAspectRatio="none"><path data-trace="eeg" data-h="36" data-seed="7" fill="none" stroke="#15171C" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <div class="card stat t-lav c4" data-tags="ai quant">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Research</p>
+      <p class="big" aria-hidden="true">3×</p>
+      <p class="big-label"><span class="sr">3× </span>published AI healthcare researcher</p>
+      <p class="small">First-author IEEE MIT URTC paper, plus abstracts in SLEEP and Sleep Medicine.</p>
+    </div>
+
+    <div class="card awards c4">
+      <ul>
+        <li><span class="tag">Science fair</span><strong>Regeneron ISEF Finalist</strong></li>
+        <li><span class="tag">Fellowship</span><strong>Rise Global Fellow</strong></li>
+        <li><span class="tag">Award</span><strong>Congressional App Challenge Winner</strong></li>
+        <li><span class="tag">Shipped</span><strong>Worldview, an iOS app</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ lens ============ -->
+  <div class="card lens" role="group" aria-labelledby="lens-label">
+    <span class="lens-label" id="lens-label">Read as</span>
+    <div class="lens-btns">
+      <button type="button" data-lens="all" aria-pressed="true">Everything</button>
+      <button type="button" data-lens="swe" aria-pressed="false">SWE</button>
+      <button type="button" data-lens="ai" aria-pressed="false">AI / ML</button>
+      <button type="button" data-lens="quant" aria-pressed="false">Quant-tech</button>
+      <button type="button" data-lens="startup" aria-pressed="false">Startup</button>
+    </div>
+    <p class="lens-hint" id="lens-hint" aria-live="polite">Pick a lens to highlight the cards most relevant to you.</p>
+  </div>
+
+  <!-- ============ work ============ -->
+  <section class="sec" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h"><span class="idx">01 — Selected work</span>Research, then the product around it</h2>
+      <a class="link" href="/portfolio">All projects <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+
+      <article class="card feature t-lav c8" data-tags="ai quant swe startup">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Research + web app · First author</p>
+        <h3>NeuroHero</h3>
+        <p class="sub">After cardiac arrest, clinicians must judge whether a comatose patient will recover, and that call is slow and hard to make consistently. NeuroHero is an EEG and ECG pipeline with deep-learning models built for explainability, behind a web app that takes patient recordings and returns a prediction.</p>
+
+        <div class="scope" role="img" aria-label="Illustrative EEG and ECG traces feeding the NeuroHero pipeline">
+          <div class="scan" aria-hidden="true"></div>
+          <div class="scope-row"><span class="ch">EEG</span><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path data-trace="eeg" data-h="44" data-seed="3" fill="none" stroke="#463A9E" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+          <div class="scope-row"><span class="ch">ECG</span><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path data-trace="ecg" data-h="44" fill="none" stroke="#15171C" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>
+          <div class="scope-foot"><span>illustrative signal</span><span>upload → prediction</span></div>
+        </div>
+
+        <ol class="pipe" aria-label="Pipeline stages">
+          <li>Signals<small>EEG, ECG, demographics</small></li>
+          <li>Processing<small>cleaning and segmentation</small></li>
+          <li>Features<small>extraction pipeline</small></li>
+          <li>Deep model<small>TensorFlow</small></li>
+          <li>Prediction<small>returned in the web app</small></li>
+        </ol>
+
+        <div class="feature-foot">
+          <ul class="chips" aria-label="Stack">
+            <li class="chip">Python</li><li class="chip">TensorFlow</li><li class="chip">Flask</li><li class="chip">React</li><li class="chip">Firebase</li>
+          </ul>
+          <a class="link" href="https://ieeexplore.ieee.org/document/10937579/" rel="noopener">Read the IEEE paper <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="note"><b>Status</b><span>Research prototype, not a deployed clinical tool. Evaluated with ROC-AUC, PR-AUC, sensitivity and specificity.</span></p>
+      </article>
+
+      <article class="card t-mint c4" data-tags="swe startup">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>iOS app · Sole developer</p>
+        <h3>Worldview</h3>
+        <p>A social app for political discourse. I built every screen and service myself and published it on iOS.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-post"><span class="mock-av"></span><span class="mock-lines"><i></i><i></i><i></i></span></div>
+          <div class="mock-acts" style="margin-bottom:14px"><span>Comment</span><span>Like</span><span>Report</span></div>
+          <div class="mock-post"><span class="mock-av"></span><span class="mock-lines"><i></i><i></i></span></div>
+        </div>
+        <ul class="checks" aria-label="Shipped features">
+          <li>Posts</li><li>Comments</li><li>Likes</li><li>Moderation</li><li>Reporting</li><li>Account deletion</li>
+        </ul>
+        <div class="spacer"></div>
+        <ul class="chips" aria-label="Stack">
+          <li class="chip">React Native</li><li class="chip">Expo</li><li class="chip">Firebase</li><li class="chip">EAS</li>
+        </ul>
+      </article>
+
+      <article class="card t-sky c6" data-tags="ai">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Research software · Researcher and developer</p>
+        <h3>Sleep Phenomics Automation</h3>
+        <p>Automates sleep-signal visualization, annotation and feature computation, so clinicians and researchers without a computational background can use sleep phenomics.</p>
+        <div class="viz" role="img" aria-label="Illustrative sleep signal with two annotated segments">
+          <svg viewBox="0 0 600 56" preserveAspectRatio="none">
+            <rect x="96" y="2" width="120" height="52" rx="4" fill="#E0EEF8"/>
+            <rect x="388" y="2" width="92" height="52" rx="4" fill="#E0EEF8"/>
+            <path data-trace="eeg" data-h="56" data-seed="11" fill="none" stroke="#1D557E" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+          <div class="cap"><span>illustrative signal</span><span>shaded = annotated segments</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="links">
+          <a class="link" href="https://www.sciencedirect.com/science/article/pii/S1389945725022920" rel="noopener">Sleep Medicine abstract <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="link" href="https://academic.oup.com/sleep/article/48/Supplement_1/A203/8134881" rel="noopener">SLEEP abstract <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card mini c3" data-tags="quant ai">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Signal tool</p>
+        <h3>EEG Burst Detection</h3>
+        <p>Python tool that detects bursts from single EEG recordings in WFDB format.</p>
+        <div class="viz viz-plain" role="img" aria-label="Illustrative EEG trace with three detected bursts highlighted">
+          <svg viewBox="0 0 600 44" preserveAspectRatio="none">
+            <rect x="70" y="2" width="90" height="40" rx="4" fill="#ECEAFB"/><rect x="280" y="2" width="110" height="40" rx="4" fill="#ECEAFB"/><rect x="480" y="2" width="70" height="40" rx="4" fill="#ECEAFB"/>
+            <path data-trace="burst" data-h="44" data-seed="5" fill="none" stroke="#15171C" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+          </svg>
+          <div class="cap"><span>illustrative</span><span>shaded = bursts</span></div>
+        </div>
+        <div class="spacer"></div>
+        <ul class="chips" aria-label="Stack"><li class="chip">Python</li><li class="chip">WFDB</li></ul>
+      </article>
+
+      <article class="card mini t-mint c3" data-tags="startup">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Product research</p>
+        <h3>Student Job Search</h3>
+        <p>Research and design for a tool covering resume matching, skills-gap analysis, networking and application tracking. A concept, not shipped.</p>
+        <div class="spacer"></div>
+        <ul class="chips" aria-label="Type"><li class="chip">Concept</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ research ============ -->
+  <section class="sec" aria-labelledby="res-h">
+    <div class="sec-head">
+      <h2 id="res-h"><span class="idx">02 — Research</span>Published, presented, and checked</h2>
+    </div>
+    <div class="bento">
+      <article class="card pubs c7" data-tags="ai quant">
+        <div class="pubs-head">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Publications</p>
+          <h3>Three pieces of peer-reviewed healthcare-AI work</h3>
+        </div>
+        <ul>
+          <li><a href="https://ieeexplore.ieee.org/document/10937579/" rel="noopener">
+            <span class="venue">IEEE MIT URTC</span>
+            <span class="what">NeuroHero: AI for post-anoxic coma prognosis<small>First-author paper, presented at the conference</small></span>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S1389945725022920" rel="noopener">
+            <span class="venue">Sleep Medicine</span>
+            <span class="what">Sleep phenomics automation<small>Abstract, presented at World Sleep</small></span>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://academic.oup.com/sleep/article/48/Supplement_1/A203/8134881" rel="noopener">
+            <span class="venue">SLEEP</span>
+            <span class="what">Sleep phenomics automation<small>Abstract in the journal supplement, SLEEP meeting</small></span>
+            <span class="arr" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </article>
+
+      <article class="card t-sky c5" data-tags="quant ai">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Method</p>
+        <h3>How the models are judged</h3>
+        <p>Clinical outcomes are imbalanced and costly to get wrong, so one accuracy figure is not enough.</p>
+        <dl class="metrics">
+          <div><dt>ROC-AUC</dt><dd>Ranking quality across every decision threshold.</dd></div>
+          <div><dt>PR-AUC</dt><dd>Performance when the outcome of interest is rare.</dd></div>
+          <div><dt>Sens. / spec.</dt><dd>The trade-off at the threshold a clinician would act on.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ leadership ============ -->
+  <section class="sec" aria-labelledby="lead-h">
+    <div class="sec-head">
+      <h2 id="lead-h"><span class="idx">03 — Leadership</span>Organizing, arguing, teaching</h2>
+      <a class="link" href="/accomplishments">Full timeline <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+      <article class="card t-peach c5 r2" data-tags="startup">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Founder and president</p>
+        <h3 style="font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.03em">Fremd Hacks</h3>
+        <p style="font-size:17px">A student hackathon I founded and ran, focused on building technology for social impact.</p>
+        <div class="spacer"></div>
+        <ul class="chips" aria-label="Themes"><li class="chip">Hackathon</li><li class="chip">Community</li><li class="chip">Social impact</li></ul>
+      </article>
+      <article class="card mini c4">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Debate</p>
+        <h3>Congressional Debate</h3>
+        <p>Leadership role, with state-level recognition.</p>
+      </article>
+      <article class="card mini c3">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Diplomacy</p>
+        <h3>Model UN</h3>
+        <p>Leadership role.</p>
+      </article>
+      <article class="card mini c3">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Teaching</p>
+        <h3>Taekwondo</h3>
+        <p>Instructor.</p>
+      </article>
+      <article class="card mini t-lav c4" data-tags="ai">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Speaking</p>
+        <h3>Research presentations</h3>
+        <p>IEEE MIT URTC, SLEEP, and World Sleep.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ toolkit ============ -->
+  <section class="sec" aria-labelledby="tool-h">
+    <div class="sec-head">
+      <h2 id="tool-h"><span class="idx">04 — Toolkit</span>What I build with, and why</h2>
+      <a class="link" href="/values">About me <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="bento">
+      <article class="card c5" data-tags="swe quant ai">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Skills</p>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd><ul class="chips"><li class="chip">Python</li><li class="chip">TypeScript / JavaScript</li><li class="chip">C++</li><li class="chip">Java</li></ul></dd></div>
+          <div><dt>Frameworks</dt><dd><ul class="chips"><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">React Native</li><li class="chip">Expo</li><li class="chip">Flask</li><li class="chip">TensorFlow</li></ul></dd></div>
+          <div><dt>Infra and data</dt><dd><ul class="chips"><li class="chip">Firebase</li><li class="chip">Redis</li><li class="chip">EEG / ECG signal processing</li><li class="chip">Feature engineering</li><li class="chip">Model evaluation</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="card t-sky c4" data-tags="swe">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>This website</p>
+        <h3>Built like a product</h3>
+        <p>Next.js App Router, React 19, TypeScript, Tailwind CSS 4 and Framer Motion. It includes an Ask AI guide grounded only in site content and a contact form rate-limited on the server.</p>
+        <div class="spacer"></div>
+        <a class="link" href="/ask">Ask the AI guide <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card c3">
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Values</p>
+        <ul class="values">
+          <li><strong>Build with purpose</strong><span>Start from a meaningful problem and solve it incrementally.</span></li>
+          <li><strong>Breathe the work</strong><span>Work on what I love.</span></li>
+          <li><strong>Stay curious</strong><span>Ask a lot of questions.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ contact ============ -->
+  <section class="sec" aria-labelledby="contact-h">
+    <div class="card contact t-ink">
+      <div>
+        <p class="kicker"><span class="dot" aria-hidden="true"></span>Contact</p>
+        <h2 id="contact-h">Hiring, or backing builders? Let’s talk.</h2>
+        <p>I’m interested in software engineering, AI/ML and quant-tech roles, and in conversations with accelerators about taking research to product.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-light" href="/contact">Send a message <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/mithun-arun-14384622a/" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-line" href="https://github.com/MithunA12" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Mithun Arun · Computer Science, University of Illinois Urbana-Champaign</p>
+    <nav aria-label="Footer">
+      <a href="/portfolio">Portfolio</a>
+      <a href="/accomplishments">Accomplishments</a>
+      <a href="/values">About</a>
+      <a href="/ask">Ask AI</a>
+      <a href="/contact">Contact</a>
+      <a href="https://github.com/MithunA12" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>
+(function(){
+  // --- illustrative traces (deterministic, drawn once) ---
+  function rng(seed){var s=seed*9301+49297;return function(){s=(s*9301+49297)%233280;return s/233280}}
+  function eeg(h,seed){
+    var r=rng(seed),m=h/2,a=h*0.3,p1=r()*6,p2=r()*6,p3=r()*6,d='';
+    for(var x=0;x<=600;x+=3){
+      var env=0.55+0.45*Math.sin(x/70+p1);
+      var y=m+a*env*(0.55*Math.sin(x/9+p2)+0.3*Math.sin(x/3.7+p3)+0.35*(r()-0.5)*2*0.6+0.25*Math.sin(x/31));
+      d+=(x?'L':'M')+x+' '+y.toFixed(1);
+    }
+    return d;
+  }
+  function burst(h,seed){
+    var r=rng(seed),m=h/2,d='',w=[[70,160],[280,390],[480,550]];
+    for(var x=0;x<=600;x+=3){
+      var on=w.some(function(k){return x>k[0]&&x<k[1]});
+      var y=m+(on?h*0.38*Math.sin(x/4.3)*(0.5+r()*0.5):(r()-0.5)*1.6);
+      d+=(x?'L':'M')+x+' '+y.toFixed(1);
+    }
+    return d;
+  }
+  function ecg(h){
+    var b=h*0.62,d='M0 '+b,s=h/44;
+    for(var x=0;x<600;x+=75){
+      d+=' L'+(x+14)+' '+b+' Q'+(x+20)+' '+(b-7*s)+' '+(x+26)+' '+b+
+         ' L'+(x+32)+' '+b+' L'+(x+35)+' '+(b+4*s)+' L'+(x+39)+' '+(b-24*s)+' L'+(x+43)+' '+(b+8*s)+' L'+(x+46)+' '+b+
+         ' L'+(x+53)+' '+b+' Q'+(x+61)+' '+(b-10*s)+' '+(x+69)+' '+b+' L'+(x+75)+' '+b;
+    }
+    return d;
+  }
+  document.querySelectorAll('[data-trace]').forEach(function(p){
+    var h=+p.dataset.h;
+    var t=p.dataset.trace,sd=+p.dataset.seed||1;p.setAttribute('d',t==='ecg'?ecg(h):t==='burst'?burst(h,sd):eeg(h,sd));
+  });
+  var scope=document.querySelector('.scope');
+  function setScan(){if(scope)scope.style.setProperty('--scan',(scope.clientWidth-80)+'px')}
+  setScan();addEventListener('resize',setScan,{passive:true});
+
+  // --- audience lens ---
+  var hints={
+    all:'Pick a lens to highlight the cards most relevant to you.',
+    swe:'Worldview, built solo and published on iOS, the NeuroHero web app, and this site.',
+    ai:'NeuroHero and Sleep Phenomics, each backed by published work.',
+    quant:'Time-series signal processing, feature extraction and statistical validation.',
+    startup:'Research taken to a working product, a shipped app, and a hackathon founded.'
+  };
+  var hint=document.getElementById('lens-hint');
+  var btns=document.querySelectorAll('.lens-btns button');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.lens;
+      document.body.dataset.lens=k;
+      btns.forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});
+      hint.textContent=hints[k];
+    });
+  });
+
+  // --- mobile menu ---
+  var mb=document.querySelector('.menu-btn'),nl=document.getElementById('nav-links');
+  mb.addEventListener('click',function(){
+    var open=nl.classList.toggle('open');
+    mb.setAttribute('aria-expanded',String(open));
+    mb.textContent=open?'Close':'Menu';
+  });
+})();
+</script>
+</body>
+</html>

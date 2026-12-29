@@ -7,8 +7,9 @@ Personal portfolio website for Mithun Arun, presenting his work across AI and co
 - Next.js 16 with the App Router
 - React 19 and TypeScript
 - Tailwind CSS 4
-- Framer Motion for lightweight entrance animations
-- SVG and CSS for the neural signal visual
+- Framer Motion for the filter layout transitions; CSS for the rest of the motion
+- SVG and CSS for the EEG strip, project visuals and the NeuroHero pipeline demo
+- Instrument Serif, Geist and Geist Mono through `next/font`
 - Google Gemini API for the portfolio-grounded Ask Mithun assistant
 
 ## Local Setup
@@ -44,13 +45,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Portfolio content is maintained in `src/data/profile.ts`. The homepage entry point is `app/page.tsx`.
+Portfolio content is maintained as typed data in `src/data/` (`profile.ts`, `projects.ts`, `research.ts`, `record.ts`; types in `types.ts`). Every page and the Ask AI context render from it. The homepage entry point is `app/page.tsx`. Design tokens for the light and dark themes live in `app/globals.css`.
 
 ## Ask Mithun Chatbot
 
 The `/ask` page sends questions to the server-only `/api/chat` route. The route
 grounds Gemini responses in the structured portfolio data from
-`src/data/profile.ts`; the API key is never sent to the browser.
+`src/data/` (assembled in `src/lib/portfolio-context.ts`); the API key is never sent to the browser.
 
 Environment variables:
 
@@ -75,10 +76,12 @@ across serverless instances.
 
 ## Validation
 
-Run linting:
+Run linting, type checks and tests:
 
 ```bash
 npm run lint
+npx tsc --noEmit
+npm test
 ```
 
 Create an optimized production build:

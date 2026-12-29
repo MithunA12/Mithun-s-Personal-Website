@@ -1,274 +1,169 @@
-export interface Profile {
-  name: string;
-  role: string;
-  shortBio: string;
-  bio: string[];
-}
-
-export interface HeroContent {
-  eyebrow: string;
-  headline: string;
-  description: string;
-  focusAreas: string[];
-  primaryCta: {
-    label: string;
-    href: string;
-  };
-  secondaryCta: {
-    label: string;
-    href: string;
-  };
-}
-
-export interface Project {
-  title: string;
-  slug: string;
-  category: string;
-  description: string;
-  role: string;
-  stack: string[];
-  impact?: string;
-  links?: Array<{
-    label: string;
-    href: string;
-  }>;
-  featured: boolean;
-}
-
-export interface ResearchItem {
-  title: string;
-  slug: string;
-  field: string;
-  summary: string;
-  significance: string;
-  methods: string[];
-  publicationStatus: string;
-  links?: Array<{
-    label: string;
-    href: string;
-  }>;
-  featured: boolean;
-}
-
-export interface Accomplishment {
-  title: string;
-  category: "Research" | "Award" | "Project";
-}
-
-export interface Experience {
-  title: string;
-  organization: string;
-  category: "Research" | "Project";
-  summary: string;
-}
-
-export interface CoreValue {
-  title: string;
-  description: string;
-}
-
-export interface ContactLink {
-  label: string;
-  href?: string;
-  verificationStatus: "verified" | "needs-verification";
-}
-
-export interface NavigationItem {
-  label: string;
-  href: string;
-  external?: boolean;
-}
+import type {
+  CoreValue,
+  FitAudience,
+  NavigationItem,
+  Profile,
+  ProofPoint,
+  SiteLink,
+  SkillGroup,
+} from "./types";
 
 export const profile: Profile = {
   name: "Mithun Arun",
-  role:
-    "",
-  shortBio:
-    "AI, Systems, and Biomedical researcher and software engineer focused on engineering impactful solutions for hard problems.",
+  positioning:
+    "Software engineer and AI/biomedical researcher who turns research into shipped products.",
+  oneLiner:
+    "Published healthcare-AI research, a shipped iOS app, and a habit of turning research into tools people can use.",
   bio: [
-    "I build disruptive innovations across AI, Healthcare, Distributed Systems, and whatever else interests me.",
+    "I am a computer science student at the University of Illinois Urbana-Champaign. I work where software engineering meets AI and biomedical signal processing.",
+    "So far that has meant publishing healthcare-AI research on EEG and ECG signals, building and publishing an iOS app on my own, and founding a student hackathon. The common thread is taking research far enough that someone outside the lab can open it and use it.",
+    "Away from the keyboard I have held leadership roles in Congressional Debate and Model UN, and I am a Taekwondo instructor.",
+  ],
+  education: {
+    school: "University of Illinois Urbana-Champaign",
+    shortSchool: "UIUC",
+    degree: "B.S.",
+    field: "Computer Science",
+    classOf: 2028,
+  },
+  focusAreas: [
+    "Software engineering",
+    "AI/ML",
+    "Signal processing",
+    "Distributed systems",
+    "Product",
   ],
 };
 
-export const hero: HeroContent = {
-  eyebrow: "",
-  headline:
-    "Disrupting industries with interesting tech.",
-  description:
-    "I build interesting tools to solve hard problems.",
-  focusAreas: ["AI/ML", "Software Engineering", "Research", "Distributed Systems"],
-  primaryCta: {
-    label: "View portfolio",
-    href: "/portfolio",
+// Note: no email address, phone number or resume file is listed anywhere in
+// this data. Messages route through the /contact form to a server-only
+// CONTACT_EMAIL env var, so the address is never shipped to the browser.
+export const socialLinks = {
+  github: {
+    label: "GitHub",
+    href: "https://github.com/MithunA12",
+    external: true,
   },
-  secondaryCta: {
-    label: "View research",
-    href: "/portfolio#research",
+  linkedin: {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/mithun-arun-14384622a/",
+    external: true,
   },
-};
+} satisfies Record<string, SiteLink>;
+
+export const routes = {
+  home: "/",
+  portfolio: "/portfolio",
+  projects: "/portfolio#projects",
+  research: "/portfolio#research",
+  accomplishments: "/accomplishments",
+  about: "/values",
+  ask: "/ask",
+  contact: "/contact",
+} as const;
 
 export const navigation: NavigationItem[] = [
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Accomplishments", href: "/accomplishments" },
-  { label: "Values", href: "/values" },
-  { label: "Ask AI", href: "/ask" },
-  { label: "Contact", href: "/contact" },
-  { label: "GitHub", href: "https://github.com/MithunA12", external: true },
+  { label: "Portfolio", href: routes.portfolio, primary: true },
+  { label: "Accomplishments", href: routes.accomplishments, primary: true },
+  { label: "About", href: routes.about, primary: true },
+  { label: "Ask AI", href: routes.ask, primary: true },
+  { label: "Contact", href: routes.contact, primary: true },
+  { ...socialLinks.github, primary: true },
+  { ...socialLinks.linkedin, primary: false },
 ];
 
-export const projects: Project[] = [
+/**
+ * The first entry is the headline proof; the rest fill the grid beneath it.
+ * The hero shows an even 2×2: Worldview is omitted there because the hero
+ * sentence beside the grid already says "a shipped iOS app".
+ */
+export const proofPoints: ProofPoint[] = [
   {
-    title: "Worldview",
-    slug: "worldview",
-    category: "Mobile App",
-    description:
-      "A social media app built with React Native, Expo, and Firebase.",
-    role: "App Developer",
-    stack: ["React Native", "Expo", "Firebase", "EAS", "Java"],
-    impact: "Built and published as an iOS mobile app.",
-    featured: true,
+    id: "published",
+    title: "Published AI healthcare researcher",
+    detail:
+      "First-author paper at IEEE MIT URTC; abstracts in SLEEP and Sleep Medicine.",
   },
-  {
-    title: "NeuroHero Web App",
-    slug: "neurohero-web-app",
-    category: "AI Healthcare Research",
-    description:
-      "A research-to-product interface for working with EEG and ECG model inputs to prognosticate post-anoxic comas.",
-    role: "Researcher and developer",
-    stack: ["Python", "TensorFlow", "Flask", "React", "Firebase"],
-    impact: "Increasing access to tools that aid physicians with coma prognostication post-cardiac arrest.",
-    links: [
-      {
-        label: "IEEE Xplore Paper",
-        href: "https://ieeexplore.ieee.org/document/10937579/",
-      },
-    ],
-    featured: true,
-  },
-  {
-    title: "Sleep Phenomics Automation",
-    slug: "sleep-phenomics-automation",
-    category: "AI Healthcare Research",
-    description:
-      "Software that automates sleep-signal visualization, annotation, and feature computation so sleep phenomics can be used without a computational background.",
-    role: "Researcher and developer",
-    stack: ["React", "Signal Processing", "Machine Learning"],
-    impact:
-      "Made state-of-the-art sleep phenomics accessible to clinicians and researchers without a computational background.",
-    links: [
-      {
-        label: "Sleep Medicine Abstract",
-        href: "https://www.sciencedirect.com/science/article/pii/S1389945725022920",
-      },
-      {
-        label: "SLEEP Journal Abstract",
-        href: "https://academic.oup.com/sleep/article/48/Supplement_1/A203/8134881",
-      },
-    ],
-    featured: true,
-  },
+  { id: "isef", title: "Regeneron ISEF", detail: "Finalist" },
+  { id: "rise", title: "Rise", detail: "Global Fellow" },
+  { id: "cac", title: "Congressional App Challenge", detail: "Winner" },
+  { id: "worldview", title: "Worldview", detail: "Shipped iOS app", omitFromHero: true },
+  { id: "fremd-hacks", title: "Fremd Hacks", detail: "Founder and president" },
 ];
 
-export const research: ResearchItem[] = [
+export const fitAudiences: FitAudience[] = [
   {
-    title: "Post-Anoxic Coma Prognosis Research",
-    slug: "Neurohero",
-    field: "AI healthcare",
-    summary:
-      "Research harnessing signal processing, feature extraction, DL model training, and a novel approach to model building that elevates explainability.",
-    significance:
-      "Enables neurologists and cardiologists to make more informed decisions regarding coma progonostication with ease, speed, and accuracy.",
-    methods: [
-      "EEG and ECG Signal Processing",
-      "Feature Extraction",
-      "Neural Network Training",
-      "Model Evaluation",
-      "Flask",
-      "React",
-    ],
-    publicationStatus: "Published and Presented Research",
-    links: [
+    id: "hiring",
+    heading: "If you are hiring an engineer",
+    audience: "SWE, AI/ML and quantitative technology roles.",
+    points: [
       {
-        label: "IEEE Xplore Paper",
-        href: "https://ieeexplore.ieee.org/document/10937579/",
-      },
-    ],
-    featured: true,
-  },
-  {
-    title: "Sleep Phenomics Automation",
-    slug: "sleep-phenomics",
-    field: "Sleep research",
-    summary:
-      "Published work automating sleep signal visualization, annotation, and feature computation, increasing computational accessibility for clinicians and researchers.",
-    significance:
-      "Clinicians and researchers without computational backgrounds can access state-of-the-art sleep phenomics, improving sleep medicine, accelerating discovery, and training the next generation of providers.",
-    methods: ["ML", "Signal Processing", "Scientific Communication", "React"],
-    publicationStatus: "Published and Presented Research",
-    links: [
-      {
-        label: "Sleep Medicine Abstract",
-        href: "https://www.sciencedirect.com/science/article/pii/S1389945725022920",
+        lead: "I work across the stack.",
+        body: "React and React Native on the client; Flask and Firebase behind it; Python and TensorFlow for models.",
       },
       {
-        label: "SLEEP Journal Abstract",
-        href: "https://academic.oup.com/sleep/article/48/Supplement_1/A203/8134881",
+        lead: "I validate before I claim.",
+        body: "Models judged on ROC-AUC, PR-AUC, sensitivity and specificity, with the limits stated.",
+      },
+      {
+        lead: "I finish.",
+        body: "Worldview shipped on iOS with moderation, reporting and account deletion.",
       },
     ],
-    featured: false,
-  },
-];
-
-export const accomplishments: Accomplishment[] = [
-  { title: "3x Published AI Healthcare Researcher", category: "Research" },
-  { title: "Regeneron ISEF Finalist", category: "Award" },
-  { title: "Rise Global Fellow", category: "Award" },
-  { title: "Congressional App Challenge Winner", category: "Award" },
-];
-
-export const experiences: Experience[] = [
-  {
-    title: "AI, Systems, and Healthcare Researcher",
-    organization: "Independent and Mentored Research",
-    category: "Research",
-    summary:
-      "Built signal processing and machine learning pipelines that extract clinically meaningful phenotypes from EEG and ECG, rigorously evaluated them, and delivered the work to clinicians through publications, conference talks, and open tooling.",
   },
   {
-    title: "Mobile App Developer",
-    organization: "Worldview",
-    category: "Project",
-    summary:
-      "Built a social media app for political discourse using React Native, Expo, and Firebase.",
+    id: "backing",
+    heading: "If you are backing a builder",
+    audience: "Accelerator partners and startup mentors.",
+    points: [
+      {
+        lead: "I take research to product.",
+        body: "NeuroHero did not stop at a paper; it became a web app that returns a prediction from uploaded data.",
+      },
+      {
+        lead: "I build alone when needed.",
+        body: "I was the sole developer on Worldview, from first screen to publication.",
+      },
+      {
+        lead: "I gather people.",
+        body: "I founded and ran Fremd Hacks, a student hackathon for social-impact technology.",
+      },
+    ],
   },
 ];
 
 export const coreValues: CoreValue[] = [
   {
     title: "Build with purpose",
-    description:
-      "I start with meaningful problems and incrementally solve them.",
+    description: "I start from a meaningful problem and solve it incrementally.",
   },
   {
     title: "Breathe the work",
-    description:
-      "I work on what I love.",
+    description: "I work on what I love.",
   },
   {
-    title: "Stay Curious",
-    description:
-      "I ask a lot of questions.",
+    title: "Stay curious",
+    description: "I ask a lot of questions.",
   },
 ];
 
-// Note: email is intentionally NOT listed here. It is never sent to the client
-// (which would let bots harvest it). Messages route through the /contact form to
-// a server-only CONTACT_EMAIL env var instead. Only public profile links belong here.
-export const contactLinks: ContactLink[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    label: "GitHub",
-    href: "https://github.com/MithunA12",
-    verificationStatus: "verified",
+    label: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "C++", "Java"],
   },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/mithun-arun-14384622a/", verificationStatus: "verified" },
+  {
+    label: "Frameworks",
+    items: ["React", "Next.js", "React Native", "Expo", "Flask", "TensorFlow"],
+  },
+  {
+    label: "Infra and data",
+    items: [
+      "Firebase",
+      "Redis",
+      "Signal processing",
+      "Feature engineering",
+      "Model evaluation",
+    ],
+  },
 ];
