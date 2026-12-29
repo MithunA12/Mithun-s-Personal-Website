@@ -1,49 +1,59 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { PageShell } from "@/components/layout/PageShell";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { PageHero } from "@/components/ui/PageHero";
-import { Section } from "@/components/ui/Section";
-import { contactLinks } from "@/src/data/profile";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { SmartLink } from "@/components/ui/SmartLink";
+import { routes, socialLinks } from "@/src/data";
+import { pageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact | Mithun Arun",
-  description: "Send Mithun Arun a message, or connect on GitHub and LinkedIn.",
-};
+export const metadata = pageMetadata({
+  title: "Contact Mithun Arun",
+  description:
+    "Send Mithun Arun a message about software engineering, AI/ML or quantitative technology roles, or about taking research to product. Also on GitHub and LinkedIn.",
+});
+
+const elsewhere = [socialLinks.github, socialLinks.linkedin];
 
 export default function ContactPage() {
-  const profileLinks = contactLinks.filter(
-    (link) => link.href && link.verificationStatus === "verified",
-  );
-
   return (
-    <PageShell>
-      <PageHero
-        eyebrow="Contact"
-        title="Start a conversation about research, engineering, or product work."
-        description="Send a message below — it goes straight to my inbox, and my email address is never published on this site. You can also find me on the profiles listed."
-      />
-      <Section tone="accent">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
+    <>
+      <PageIntro
+        label="Contact"
+        title={
+          <>
+            Start a conversation about <em>engineering, research or product.</em>
+          </>
+        }
+      >
+        <p>
+          Send a message below. It goes straight to my inbox, and my email address is never
+          published on this site.
+        </p>
+      </PageIntro>
+
+      <section
+        aria-label="Contact form and profiles"
+        className="shell grid gap-x-6 gap-y-10 pt-10 pb-16 md:pt-16 md:pb-[120px] lg:grid-cols-12 lg:items-start"
+      >
+        <div className="lg:col-span-8">
           <ContactForm />
-          {profileLinks.length ? (
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                Elsewhere
-              </p>
-              <ul className="mt-4 grid gap-3">
-                {profileLinks.map((link) => (
-                  <li key={link.label}>
-                    <ButtonLink className="w-full" href={link.href!} variant="secondary">
-                      {link.label}
-                    </ButtonLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </div>
-      </Section>
-    </PageShell>
+        <div className="lg:col-span-3 lg:col-start-10">
+          <h2 className="label">Elsewhere</h2>
+          <ul className="mt-3 border-t border-rule-strong">
+            {elsewhere.map((link) => (
+              <li className="border-b border-rule" key={link.href}>
+                <SmartLink className="link link-tap w-full justify-between" external href={link.href}>
+                  {link.label}
+                </SmartLink>
+              </li>
+            ))}
+            <li className="border-b border-rule">
+              <SmartLink arrow="forward" className="link link-tap w-full justify-between" href={routes.ask}>
+                Ask the AI guide
+              </SmartLink>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

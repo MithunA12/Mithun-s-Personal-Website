@@ -68,61 +68,47 @@ export function AskMithunChat() {
   }
 
   return (
-    <section
-      aria-labelledby="chat-heading"
-      className="px-6 py-10 sm:px-8 sm:py-14 lg:px-12"
-    >
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+    <section aria-labelledby="chat-heading" className="shell pt-10 pb-16 md:pt-16 md:pb-[120px]">
+      <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-4">
+          <h2 className="label" id="chat-heading">
             Start with a prompt
-          </p>
-          <h2
-            className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl"
-            id="chat-heading"
-          >
-            Explore the portfolio conversationally.
           </h2>
-          <p className="mt-4 leading-7 text-[var(--muted)]">
-            Ask about Mithun&apos;s projects, research, and technical
-            experience. Answers are grounded in the content published on this
-            site.
-          </p>
-
-          <div className="mt-6 grid gap-3" aria-label="Suggested questions">
+          <ul aria-label="Suggested questions" className="mt-3 border-t border-rule-strong">
             {suggestedQuestions.map((question) => (
-              <button
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left text-sm font-semibold leading-6 text-[var(--foreground)] transition hover:-translate-y-0.5 hover:border-[var(--hover-border)] hover:shadow-[0_12px_32px_-24px_var(--shadow-color)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transform-none"
-                disabled={isLoading}
-                key={question}
-                onClick={() => void askQuestion(question)}
-                type="button"
-              >
-                {question}
-              </button>
+              <li className="border-b border-rule" key={question}>
+                <button
+                  className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-[0.9375rem] leading-snug font-medium transition-colors hover:text-accent disabled:opacity-60"
+                  disabled={isLoading}
+                  onClick={() => void askQuestion(question)}
+                  type="button"
+                >
+                  {question}
+                  <span aria-hidden="true" className="font-mono text-accent">
+                    →
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-4 text-[0.875rem] leading-normal text-muted">
+            Answers are grounded in the content published on this site. The guide may make
+            mistakes; verify important details against the portfolio pages.
+          </p>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_70px_-50px_var(--shadow-color)]">
+        <div className="tint-lavender overflow-hidden lg:col-span-8">
           <div
             aria-live="polite"
             aria-relevant="additions text"
-            className="min-h-80 space-y-4 p-5 sm:p-6"
+            className="min-h-72 space-y-3 p-4 md:min-h-80 md:p-6"
           >
             {messages.length === 0 ? (
-              <div className="flex min-h-64 items-center justify-center text-center">
+              <div className="flex min-h-60 items-center justify-center text-center md:min-h-64">
                 <div className="max-w-sm">
-                  <span
-                    aria-hidden="true"
-                    className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-soft)] font-mono text-sm font-bold text-[var(--accent-strong)]"
-                  >
-                    AI
-                  </span>
-                  <p className="mt-4 font-semibold">Ask a focused question.</p>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    I&apos;ll answer using only the verified portfolio content
-                    available here.
+                  <p className="font-serif text-[1.75rem] leading-tight italic">Ask a focused question.</p>
+                  <p className="mt-2 text-[0.9375rem] leading-normal text-ink-soft">
+                    I&apos;ll answer using only the verified portfolio content available here.
                   </p>
                 </div>
               </div>
@@ -133,25 +119,24 @@ export function AskMithunChat() {
                   key={`${message.role}-${index}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-6 sm:max-w-[78%] ${
+                    className={`max-w-[88%] rounded-[10px] px-4 py-3 text-[0.9375rem] leading-normal whitespace-pre-wrap sm:max-w-[78%] ${
                       message.role === "user"
-                        ? "bg-[var(--accent-fill)] text-white"
-                        : "bg-[var(--surface-subtle)] text-[var(--foreground)]"
+                        ? "bg-[var(--btn-bg)] text-[var(--btn-fg)]"
+                        : "bg-plot text-ink"
                     }`}
                   >
+                    <span className="sr-only">{message.role === "user" ? "You: " : "Guide: "}</span>
                     {message.content}
                   </div>
                 </div>
               ))
             )}
 
-            {isLoading ? (
-              <p className="text-sm text-[var(--muted)]">Ask Mithun is thinking...</p>
-            ) : null}
+            {isLoading ? <p className="label">Ask Mithun is thinking...</p> : null}
 
             {error ? (
               <p
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-sm text-[var(--foreground)]"
+                className="rounded-[8px] border border-danger bg-plot px-4 py-3 text-[0.9375rem] leading-normal text-ink"
                 role="alert"
               >
                 {error}
@@ -159,10 +144,7 @@ export function AskMithunChat() {
             ) : null}
           </div>
 
-          <form
-            className="border-t border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5"
-            onSubmit={handleSubmit}
-          >
+          <form className="relative border-t border-rule p-4 md:p-6" onSubmit={handleSubmit}>
             <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
               <label htmlFor="ask-mithun-hp">Leave this field empty</label>
               <input
@@ -177,12 +159,12 @@ export function AskMithunChat() {
                 value={hp}
               />
             </div>
-            <label className="sr-only" htmlFor="ask-mithun-message">
+            <label className="label" htmlFor="ask-mithun-message">
               Ask Mithun a question
             </label>
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end">
               <textarea
-                className="min-h-24 flex-1 resize-none rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-base text-[var(--foreground)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] sm:min-h-14"
+                className="field min-h-24 flex-1 resize-none sm:min-h-14"
                 disabled={isLoading}
                 id="ask-mithun-message"
                 maxLength={1000}
@@ -191,18 +173,10 @@ export function AskMithunChat() {
                 rows={2}
                 value={input}
               />
-              <button
-                className="min-h-12 rounded-full bg-[var(--accent-fill)] px-6 text-sm font-bold text-white transition hover:bg-[var(--accent-fill-hover)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
-                disabled={isLoading || !input.trim()}
-                type="submit"
-              >
+              <button className="btn btn-primary" disabled={isLoading || !input.trim()} type="submit">
                 {isLoading ? "Sending..." : "Send question"}
               </button>
             </div>
-            <p className="mt-3 text-xs leading-5 text-[var(--muted)]">
-              Ask Mithun may make mistakes. Verify important details against the
-              portfolio sections.
-            </p>
           </form>
         </div>
       </div>

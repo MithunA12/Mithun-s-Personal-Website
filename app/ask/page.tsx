@@ -1,24 +1,30 @@
-import type { Metadata } from "next";
-
 import { AskMithunChat } from "@/components/chat/AskMithunChat";
-import { PageShell } from "@/components/layout/PageShell";
-import { PageHero } from "@/components/ui/PageHero";
+import { PageIntro } from "@/components/ui/PageIntro";
+import { pageMetadata } from "@/src/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Ask Mithun",
+export const metadata = pageMetadata({
+  title: "Ask AI — a guide to Mithun Arun's portfolio",
   description:
-    "Ask a portfolio-grounded AI assistant about Mithun Arun's research, projects, and technical experience.",
-};
+    "Ask a portfolio-grounded AI guide about Mithun Arun's research, projects and technical experience. It answers only from the content published on this site.",
+});
 
 export default function AskPage() {
   return (
-    <PageShell>
-      <PageHero
-        description="A portfolio-grounded guide to Mithun's AI research and software projects."
-        eyebrow="Portfolio assistant"
-        title="Ask Mithun"
-      />
+    <>
+      <PageIntro
+        label="Ask AI"
+        title={
+          <>
+            Ask the guide, <em>skip the scrolling.</em>
+          </>
+        }
+      >
+        <p>
+          A portfolio-grounded guide to my research and software projects. It answers only from
+          what is published on this site and says so when something is not here.
+        </p>
+      </PageIntro>
       <AskMithunChat />
-    </PageShell>
+    </>
   );
 }

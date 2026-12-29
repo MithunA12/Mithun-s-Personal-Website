@@ -1,54 +1,67 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { profile } from "@/src/data/profile";
+import { profile } from "@/src/data";
+import { pageMetadata, siteName } from "@/src/lib/metadata";
 import "./globals.css";
 
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  applicationName: `${profile.name} Portfolio`,
+  ...pageMetadata({
+    title: `${profile.name} — Software engineer and AI researcher`,
+    description:
+      "Mithun Arun is a computer science student at the University of Illinois Urbana-Champaign with published healthcare-AI research, a shipped iOS app, and research turned into tools people can use.",
+  }),
+  applicationName: siteName,
   authors: [{ name: profile.name }],
-  category: "technology",
   creator: profile.name,
-  description:
-    "Portfolio of Mithun Arun, an AI/Biomedical researcher and product builder with published healthcare AI work and shipped software projects.",
+  category: "technology",
   keywords: [
     "Mithun Arun",
-    "AI researcher",
-    "computer science",
-    "healthcare AI",
     "software engineer portfolio",
-    "machine learning",
+    "AI researcher",
+    "AI healthcare researcher",
+    "computer science",
     "signal processing",
+    "student founder",
   ],
-  openGraph: {
-    description:
-      "Published healthcare AI research, software projects, and product building from Mithun Arun.",
-    locale: "en_US",
-    siteName: `${profile.name} Portfolio`,
-    title: `${profile.name} Portfolio`,
-    type: "website",
-  },
-  robots: {
-    follow: true,
-    index: true,
-  },
-  title: `${profile.name} Portfolio`,
-  twitter: {
-    card: "summary",
-    description:
-      "Published healthcare AI research, software projects, and product building from Mithun Arun.",
-    title: `${profile.name} Portfolio`,
-  },
+  robots: { follow: true, index: true },
 };
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { color: "#f6f8fb", media: "(prefers-color-scheme: light)" },
-    { color: "#0b1120", media: "(prefers-color-scheme: dark)" },
+    { color: "#f4f1ea", media: "(prefers-color-scheme: light)" },
+    { color: "#14151c", media: "(prefers-color-scheme: dark)" },
   ],
 };
+
+/**
+ * Applies a saved theme choice before first paint so there is no flash.
+ * With no saved choice nothing is set and CSS follows the system preference.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`;
 
 export default function RootLayout({
   children,
@@ -56,14 +69,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full">
+    <html
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <ScrollProgress />
         <SiteHeader />
-        {children}
+        <main className="flex-1" id="main-content">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

@@ -2,113 +2,98 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { navigation, profile } from "@/src/data/profile";
+import { useEffect, useId, useRef, useState } from "react";
+
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { navigation, profile } from "@/src/data";
+
+const headerLinks = navigation.filter((item) => item.primary);
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <header className="sticky top-3 z-40 px-3 sm:top-4 sm:px-6">
-      <div className="glass-nav mx-auto grid min-h-14 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-[1.4rem] px-4 sm:px-6">
+    <header className="border-b border-rule">
+      <div className="shell flex min-h-16 flex-wrap items-center justify-between md:min-h-[72px]">
         <Link
-          className="font-mono text-sm font-bold tracking-[-0.02em] text-[var(--foreground)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+          aria-label={`${profile.name}, home`}
+          className="inline-flex min-h-11 items-center font-serif text-[1.625rem] leading-none tracking-[-0.01em]"
           href="/"
-          onClick={() => setMenuOpen(false)}
+          onClick={() => setOpen(false)}
         >
           {profile.name}
+          <span aria-hidden="true" className="text-accent italic">
+            .
+          </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
-          {navigation.map((item) => {
-            const isActive = pathname === item.href;
-            const className = `rounded-full px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-              isActive
-                ? "bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-[inset_0_1px_0_var(--glass-highlight)]"
-                : "text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--foreground)]"
-            }`;
-            if (item.external) {
-              return (
-                <a
-                  className={className}
-                  href={item.href}
-                  key={item.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {item.label}
-                </a>
-              );
-            }
-            return (
-              <Link
-                aria-current={isActive ? "page" : undefined}
-                className={className}
-                href={item.href}
-                key={item.href}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="justify-self-end">
+        <div className="flex items-center gap-1 lg:order-3">
+          <ThemeToggle />
           <button
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            className="glass-button inline-flex min-h-10 items-center rounded-full px-4 text-xs font-bold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--accent)] lg:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
+            aria-controls={menuId}
+            aria-expanded={open}
+            className="label inline-flex min-h-11 min-w-[76px] items-center justify-center rounded-[8px] border border-ink px-3 !text-ink lg:hidden"
+            onClick={() => setOpen((value) => !value)}
+            ref={buttonRef}
             type="button"
           >
-            {menuOpen ? "Close" : "Menu"}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
-      </div>
 
-      {menuOpen ? (
         <nav
-          aria-label="Mobile navigation"
-          className="glass-nav mx-auto mt-2 max-w-6xl rounded-[1.4rem] px-4 py-4 lg:hidden"
+          aria-label="Primary"
+          className={`${open ? "block" : "hidden"} basis-full border-t border-rule pb-4 lg:order-2 lg:ml-auto lg:mr-2 lg:block lg:basis-auto lg:border-0 lg:pb-0`}
+          id={menuId}
         >
-          <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
-            {navigation.map((item) => {
-              const isActive = pathname === item.href;
-              const className = `rounded-xl px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-                isActive
-                  ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
-                  : "text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--foreground)]"
+          <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-1">
+            {headerLinks.map((item) => {
+              const current = !item.external && pathname === item.href;
+              const className = `flex min-h-12 items-center gap-1.5 border-b border-rule text-[1.0625rem] transition-colors hover:text-accent lg:min-h-11 lg:border-0 lg:px-2.5 lg:text-[0.9375rem] ${
+                current ? "text-ink underline decoration-accent decoration-2 underline-offset-8" : "text-ink-soft"
               }`;
-              if (item.external) {
-                return (
-                  <a
-                    className={className}
-                    href={item.href}
-                    key={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    {item.label}
-                  </a>
-                );
-              }
+
               return (
-                <Link
-                  aria-current={isActive ? "page" : undefined}
-                  className={className}
-                  href={item.href}
-                  key={item.href}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
+                <li key={item.href}>
+                  {item.external ? (
+                    <a className={className} href={item.href} rel="noopener noreferrer" target="_blank">
+                      {item.label}
+                      <span aria-hidden="true" className="arrow arrow-out">
+                        ↗
+                      </span>
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link
+                      aria-current={current ? "page" : undefined}
+                      className={className}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
               );
             })}
-          </div>
+          </ul>
         </nav>
-      ) : null}
+      </div>
     </header>
   );
 }

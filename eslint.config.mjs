@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design-exploration prototypes and tooling, not application code:
+    ".claude/**",
   ]),
 ]);
 
