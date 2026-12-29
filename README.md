@@ -2,6 +2,8 @@
 
 Personal portfolio website for Mithun Arun, presenting his work across AI and computer science research, healthcare signal processing, software products, and student leadership.
 
+Live at [mithunbuilds.vercel.app](https://mithunbuilds.vercel.app).
+
 ## Tech Stack
 
 - Next.js 16 with the App Router
@@ -83,6 +85,8 @@ npm run lint
 npx tsc --noEmit
 npm test
 ```
+
+GitHub Actions runs the same three checks and a production build on every pull request and on every push to `main` (see `.github/workflows/ci.yml`).
 
 Create an optimized production build:
 
